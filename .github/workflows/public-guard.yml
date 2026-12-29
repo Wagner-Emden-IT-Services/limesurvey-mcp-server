@@ -3,6 +3,7 @@
 # organization secret WE_PUBLIC_GUARD_MARKERS; the log names locations only, never the matched text.
 # Push/PR: new commits. Weekly/manual: all refs incl. pull request refs, plus issue, PR and
 # release texts including their edit history.
+# Only in this repo: .github/public-guard-known.txt lists accepted old findings (commit:path:line).
 name: public-guard
 
 on:
@@ -58,8 +59,11 @@ jobs:
           REVS=$( { echo "$HEAD"; git rev-list $LOG; } | sort -u )
           MAILREVS=$REVS; [ "$LOG" = "--all" ] && MAILREVS=$HEAD
 
+          # Known findings are dropped before deduplication, so they never hide the same line in another commit.
+          KNOWN=$(cat .github/public-guard-known.txt 2>/dev/null); export KNOWN
           git grep -I -n -P -e "$MARKERS" $REVS -- \
-            | awk -F: '!s[$2 FS $3]++ {print substr($1,1,12) "\t" $2 "\t" $3}' > "$RUNNER_TEMP/hits"
+            | awk -F: 'BEGIN {n = split(ENVIRON["KNOWN"], a, "\n"); for (i = 1; i <= n; i++) k[a[i]] = 1}
+                ($1 FS $2 FS $3) in k {next} !s[$2 FS $3]++ {print substr($1,1,12) "\t" $2 "\t" $3}' > "$RUNNER_TEMP/hits"
           failed "${PIPESTATUS[0]}" "content scan"
           report "customer marker" < "$RUNNER_TEMP/hits"
           git grep -I -n -o -P -e '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}' $MAILREVS -- \
