@@ -1,9 +1,11 @@
 # public-guard: keeps customer data out of this public repository.
-# Identical copy in every public repo of the organization. The marker list comes from the
+# DIFFERS from the shared template used in the other public repos of the organization: do not
+# overwrite this file with the template, port template changes by hand. The only addition is
+# .github/public-guard-known.txt, a list of accepted old findings (commit:path:line), read by
+# the content scan and covered by test/public-guard.test.ts. The marker list comes from the
 # organization secret WE_PUBLIC_GUARD_MARKERS; the log names locations only, never the matched text.
 # Push/PR: new commits. Weekly/manual: all refs incl. pull request refs, plus issue, PR and
 # release texts including their edit history.
-# Only in this repo: .github/public-guard-known.txt lists accepted old findings (commit:path:line).
 name: public-guard
 
 on:
