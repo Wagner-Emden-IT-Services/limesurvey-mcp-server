@@ -1,0 +1,39 @@
+# Known public-guard findings that stay as they are (decision of 2026-12-29).
+# They exist only in old commits behind the read-only refs of the merged pull requests
+# #10, #11, #13 and #14; branches, tags and npm packages are clean.
+# Format: <full commit SHA>:<path>:<line>. Exactly these places are skipped by the content scan,
+# the same line in any other commit is still a finding. Never write the matched text here.
+03199cbd3c0551ce33806c8930d38463c5d8c812:test/instance-capabilities.test.ts:152
+03199cbd3c0551ce33806c8930d38463c5d8c812:test/instance-capabilities.test.ts:176
+19e78516020a63f9a3fe6cf2161b939458a5fa9b:test/instance-capabilities.test.ts:152
+19e78516020a63f9a3fe6cf2161b939458a5fa9b:test/instance-capabilities.test.ts:176
+1a117b82dd94936c0d25f10bc7eb19a67d5c39c6:test/instance-capabilities.test.ts:152
+1a117b82dd94936c0d25f10bc7eb19a67d5c39c6:test/instance-capabilities.test.ts:176
+1a9a1e6aa481117bd04a95e53fa4334635f6ebd5:test/instance-capabilities.test.ts:152
+1a9a1e6aa481117bd04a95e53fa4334635f6ebd5:test/instance-capabilities.test.ts:176
+30f9205ac9143161d956510b542fcaaade7a4d63:test/instance-capabilities.test.ts:152
+30f9205ac9143161d956510b542fcaaade7a4d63:test/instance-capabilities.test.ts:176
+4632a3c3b80cbcb0ce184e060c8b72ed82641013:test/instance-capabilities.test.ts:152
+4632a3c3b80cbcb0ce184e060c8b72ed82641013:test/instance-capabilities.test.ts:176
+463c49da5ae4b3df0b865a320e22288d58fe4baf:test/instance-capabilities.test.ts:152
+463c49da5ae4b3df0b865a320e22288d58fe4baf:test/instance-capabilities.test.ts:176
+481e4abb4cc2a66e72f1220da939888b32daba7f:test/instance-capabilities.test.ts:103
+481e4abb4cc2a66e72f1220da939888b32daba7f:test/instance-capabilities.test.ts:109
+506df4b81161e6f0d90cfd1877053170b63a63d6:test/instance-capabilities.test.ts:152
+506df4b81161e6f0d90cfd1877053170b63a63d6:test/instance-capabilities.test.ts:176
+83f6821998a8a1cf74ffef9ee870961d2301e204:test/instance-capabilities.test.ts:152
+83f6821998a8a1cf74ffef9ee870961d2301e204:test/instance-capabilities.test.ts:176
+98edbf4694fdf701f441d0a87d94a9ccf4d35e5d:test/instance-capabilities.test.ts:103
+98edbf4694fdf701f441d0a87d94a9ccf4d35e5d:test/instance-capabilities.test.ts:109
+9cc31785c843c83c51114c3797e9efdc6a20aa7c:test/instance-capabilities.test.ts:152
+9cc31785c843c83c51114c3797e9efdc6a20aa7c:test/instance-capabilities.test.ts:176
+9fa0ed58b412f2f3b8b979cbac6a7bb5e1956c47:test/instance-capabilities.test.ts:103
+9fa0ed58b412f2f3b8b979cbac6a7bb5e1956c47:test/instance-capabilities.test.ts:109
+cf5af15b0299b548e9148f5545d815ba13b67ec0:test/instance-capabilities.test.ts:103
+cf5af15b0299b548e9148f5545d815ba13b67ec0:test/instance-capabilities.test.ts:109
+ded52e2f3e92d268fd7f2049d29de8fd6647a8d5:test/instance-capabilities.test.ts:152
+ded52e2f3e92d268fd7f2049d29de8fd6647a8d5:test/instance-capabilities.test.ts:176
+eafdeb426821a9ab3ae64d715f485b06d4c41911:test/instance-capabilities.test.ts:152
+eafdeb426821a9ab3ae64d715f485b06d4c41911:test/instance-capabilities.test.ts:176
+f4e22e3b7b7b69a25ea177ad26e4cd209b5fbad3:test/instance-capabilities.test.ts:152
+f4e22e3b7b7b69a25ea177ad26e4cd209b5fbad3:test/instance-capabilities.test.ts:176
